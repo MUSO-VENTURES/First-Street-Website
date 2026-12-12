@@ -1,0 +1,10 @@
+{
+  "description": "Showcase custom motorcycles with a sleek design, allowing enthusiasts to explore, customize, and connect with a community of motorcycle lovers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
