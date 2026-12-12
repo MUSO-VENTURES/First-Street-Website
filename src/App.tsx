@@ -1,36 +1,51 @@
 import { useState, useEffect } from 'react'
 
+// TODO before launch: replace every [BRACKETED] value in this file with real,
+// confirmed details from the business.
+const BUSINESS = {
+  location: '[CITY, STATE]',
+  founded: '[YEAR]',
+  phone: '[PHONE]',
+  email: '[EMAIL]',
+  yearsInBusiness: '[##]',
+  buildsCompleted: '[##]',
+  statesServed: '[##]',
+  buildTime: '[##] wks',
+  fabricators: '[##]',
+  paintArtists: '[##]',
+}
+
 const NAV_LINKS = ['MODELS', 'CUSTOM BUILDS', 'OUR STORY', 'GALLERY', 'CONTACT']
 
 const BIKES = [
   {
     id: 1,
-    name: 'THE SOVEREIGN',
-    tagline: 'Old-school soul. Modern muscle.',
-    engine: '124ci S&S V-Twin',
-    power: '120 HP',
-    torque: '130 lb-ft',
-    price: '$44,500',
+    name: '[MODEL 1]',
+    tagline: '[Short description]',
+    engine: '[ENGINE]',
+    power: '[##] HP',
+    torque: '[##] lb-ft',
+    price: '$[PRICE]',
     img: 'https://images.unsplash.com/photo-1759776421813-42b77e5ae090?w=800&h=560&fit=crop&auto=format',
   },
   {
     id: 2,
-    name: 'IRON GHOST',
-    tagline: 'Stripped down. Wide open.',
-    engine: '107ci Milwaukee-Eight',
-    power: '98 HP',
-    torque: '114 lb-ft',
-    price: '$37,900',
+    name: '[MODEL 2]',
+    tagline: '[Short description]',
+    engine: '[ENGINE]',
+    power: '[##] HP',
+    torque: '[##] lb-ft',
+    price: '$[PRICE]',
     img: 'https://images.unsplash.com/photo-1775264047146-9d937a189bb1?w=800&h=560&fit=crop&auto=format',
   },
   {
     id: 3,
-    name: 'CHROME WIDOW',
-    tagline: 'Every inch hand-finished.',
-    engine: "131ci Screamin' Eagle",
-    power: '135 HP',
-    torque: '147 lb-ft',
-    price: '$59,000',
+    name: '[MODEL 3]',
+    tagline: '[Short description]',
+    engine: '[ENGINE]',
+    power: '[##] HP',
+    torque: '[##] lb-ft',
+    price: '$[PRICE]',
     img: 'https://images.unsplash.com/photo-1758385857922-1c388fbf6c09?w=800&h=560&fit=crop&auto=format',
   },
 ]
@@ -49,30 +64,12 @@ const BUILD_STEPS = [
   {
     num: '03',
     title: 'FABRICATE',
-    desc: 'Skilled hands cut, bend, and weld American steel to spec in our First Street shop. No shortcuts. No outsourcing. Every part earned its place.',
+    desc: 'Skilled hands cut, bend, and weld American steel to spec in our shop. No shortcuts.',
   },
   {
     num: '04',
     title: 'DELIVER',
-    desc: 'Paint, chrome, and final assembly are performed one bolt at a time. We hand-deliver within 500 miles. You ride it off our floor.',
-  },
-]
-
-const TESTIMONIALS = [
-  {
-    quote: "I've owned a dozen bikes. Nothing has ever turned heads like this one. First Street built exactly what I described — and then some.",
-    name: 'Marcus T.',
-    city: 'St. Louis, MO',
-  },
-  {
-    quote: "Ray and his crew are the real deal. Old-school craftsmanship, modern engineering. My build took 11 weeks and was worth every day of waiting.",
-    name: 'Deborah H.',
-    city: 'Oklahoma City, OK',
-  },
-  {
-    quote: 'They listened to what I wanted and pushed back when something wouldn\'t work. That honesty is rare. The bike they delivered is flawless.',
-    name: 'Kevin L.',
-    city: 'Tulsa, OK',
+    desc: 'Paint, chrome, and final assembly are performed one bolt at a time. [Delivery details.]',
   },
 ]
 
@@ -302,7 +299,7 @@ function Hero() {
         />
         {/* Fade toward the text: upward on small screens, left on desktop */}
         <div
-          className="absolute inset-x-0 -top-px bottom-0 lg:top-0 bg-[linear-gradient(to_bottom,#F4F4F4_0%,rgba(244,244,244,0)_35%)] lg:bg-[linear-gradient(to_right,#F4F4F4_0%,rgba(244,244,244,0.85)_20%,rgba(244,244,244,0.3)_50%,rgba(244,244,244,0)_70%)]"
+          className="absolute -top-px right-0 bottom-0 -left-px bg-[linear-gradient(to_bottom,#F4F4F4_0%,rgba(244,244,244,0)_35%)] lg:bg-[linear-gradient(to_right,#F4F4F4_0%,rgba(244,244,244,0.85)_20%,rgba(244,244,244,0.3)_50%,rgba(244,244,244,0)_70%)]"
         />
       </div>
 
@@ -332,7 +329,7 @@ function Hero() {
               marginBottom: 20,
             }}
           >
-            Kansas City, Missouri — Est. 1998
+            {BUSINESS.location} — Est. {BUSINESS.founded}
           </p>
 
           <h1
@@ -419,10 +416,10 @@ function Hero() {
           }}
         >
           {[
-            { value: '26+', label: 'Years in Business' },
-            { value: '900+', label: 'Custom Builds Delivered' },
-            { value: '42', label: 'States Represented' },
-            { value: '8–16 wks', label: 'Average Build Time' },
+            { value: BUSINESS.yearsInBusiness, label: 'Years in Business' },
+            { value: BUSINESS.buildsCompleted, label: 'Custom Builds Delivered' },
+            { value: BUSINESS.statesServed, label: 'States Represented' },
+            { value: BUSINESS.buildTime, label: 'Average Build Time' },
           ].map((stat, i) => (
             <div
               key={i}
@@ -698,7 +695,7 @@ function Gallery() {
                 marginBottom: 12,
               }}
             >
-              RECENT COMMISSIONS
+              GALLERY
             </span>
             <h2
               style={{
@@ -722,7 +719,7 @@ function Gallery() {
               color: '#555',
             }}
           >
-            Every bike that rolls off our floor is a singular object. Different frames, different engines, different paint — different soul. Below is a selection of recent builds from riders across the country.
+            Every bike that rolls off our floor is a singular object. Different frames, different engines, different paint — different soul. [Stock photos below: replace with real builds.]
           </p>
         </div>
 
@@ -954,7 +951,7 @@ function About() {
               marginBottom: 16,
             }}
           >
-            SINCE 1998
+            SINCE {BUSINESS.founded}
           </span>
           <h2
             style={{
@@ -973,10 +970,10 @@ function About() {
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginBottom: 48 }}>
             <p style={{ fontFamily: "'Barlow', sans-serif", fontSize: 16, lineHeight: 1.8, color: '#444' }}>
-              First Street Custom Cycles started with a grease-stained floor, two welders, and a single belief: that a motorcycle should be an extension of the person riding it — not a product pulled off a shelf.
+              [How First Street Custom Cycles started: who founded it, when, and why.]
             </p>
             <p style={{ fontFamily: "'Barlow', sans-serif", fontSize: 16, lineHeight: 1.8, color: '#444' }}>
-              We've been on First Street in Kansas City since day one. Our team of eight master fabricators and three custom paint artists have collectively built over 900 machines for riders in 42 states. We still answer the phone ourselves.
+              [About the shop today: the location, the team, and what makes the work different.]
             </p>
           </div>
 
@@ -985,10 +982,10 @@ function About() {
           {/* Mini stats */}
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 28, marginTop: 40 }}>
             {[
-              { value: '8', label: 'Master Fabricators' },
-              { value: '3', label: 'Custom Paint Artists' },
-              { value: '900+', label: 'Builds Completed' },
-              { value: '42', label: 'States Served' },
+              { value: BUSINESS.fabricators, label: 'Master Fabricators' },
+              { value: BUSINESS.paintArtists, label: 'Custom Paint Artists' },
+              { value: BUSINESS.buildsCompleted, label: 'Builds Completed' },
+              { value: BUSINESS.statesServed, label: 'States Served' },
             ].map((item) => (
               <div key={item.label} style={{ borderTop: '2px solid #E8E8E8', paddingTop: 16 }}>
                 <div
@@ -1019,126 +1016,6 @@ function About() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Testimonials() {
-  const [active, setActive] = useState(0)
-
-  return (
-    <section
-      className="px-6 py-20 md:px-10 lg:py-[100px]"
-      style={{
-        backgroundColor: '#F4F4F4',
-        borderTop: '1px solid #E8E8E8',
-        borderBottom: '1px solid #E8E8E8',
-      }}
-    >
-      <div style={{ maxWidth: 960, margin: '0 auto', textAlign: 'center' }}>
-        <span
-          style={{
-            fontFamily: "'Barlow', sans-serif",
-            fontSize: 11,
-            fontWeight: 700,
-            letterSpacing: '0.36em',
-            color: '#CC0000',
-            textTransform: 'uppercase',
-            display: 'block',
-            marginBottom: 16,
-          }}
-        >
-          RIDER STORIES
-        </span>
-        <h2
-          style={{
-            fontFamily: "'Barlow Condensed', sans-serif",
-            fontSize: 'clamp(36px, 4vw, 56px)',
-            fontWeight: 900,
-            letterSpacing: '-0.01em',
-            color: '#111',
-            textTransform: 'uppercase',
-            marginBottom: 56,
-          }}
-        >
-          FROM THE ROAD
-        </h2>
-
-        {/* Quote */}
-        <div
-          className="px-6 py-8 md:px-16 md:py-14"
-          style={{
-            backgroundColor: '#fff',
-            borderLeft: '4px solid #CC0000',
-            textAlign: 'left',
-            marginBottom: 32,
-            minHeight: 200,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            transition: 'all 0.3s ease',
-          }}
-        >
-          <p
-            className="text-[17px] md:text-[20px]"
-            style={{
-              fontFamily: "'Barlow', sans-serif",
-              lineHeight: 1.7,
-              color: '#333',
-              fontStyle: 'italic',
-              marginBottom: 32,
-            }}
-          >
-            "{TESTIMONIALS[active].quote}"
-          </p>
-          <div>
-            <div
-              style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontSize: 18,
-                fontWeight: 800,
-                letterSpacing: '0.1em',
-                color: '#111',
-                textTransform: 'uppercase',
-              }}
-            >
-              {TESTIMONIALS[active].name}
-            </div>
-            <div
-              style={{
-                fontFamily: "'Barlow', sans-serif",
-                fontSize: 12,
-                color: '#999',
-                letterSpacing: '0.1em',
-                marginTop: 4,
-              }}
-            >
-              {TESTIMONIALS[active].city}
-            </div>
-          </div>
-        </div>
-
-        {/* Dots */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 10 }}>
-          {TESTIMONIALS.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActive(i)}
-              style={{
-                width: i === active ? 28 : 8,
-                height: 8,
-                borderRadius: 0,
-                border: 'none',
-                backgroundColor: i === active ? '#CC0000' : '#D0D0D0',
-                cursor: 'pointer',
-                transition: 'all 0.3s ease',
-                padding: 0,
-              }}
-              aria-label={`Testimonial ${i + 1}`}
-            />
-          ))}
         </div>
       </div>
     </section>
@@ -1228,7 +1105,7 @@ function RideBanner() {
               paddingBottom: 2,
             }}
           >
-            CALL (816) 555-0198 →
+            CALL {BUSINESS.phone} →
           </a>
         </div>
       </div>
@@ -1286,7 +1163,7 @@ function Footer() {
                 marginBottom: 28,
               }}
             >
-              Hand-built custom motorcycles. First Street, Kansas City, Missouri. Est. 1998.
+              Hand-built custom motorcycles. {BUSINESS.location}. Est. {BUSINESS.founded}.
             </p>
             <p
               style={{
@@ -1297,7 +1174,7 @@ function Footer() {
                 color: 'rgba(255,255,255,0.5)',
               }}
             >
-              (816) 555-0198
+              {BUSINESS.phone}
             </p>
             <p
               style={{
@@ -1307,7 +1184,7 @@ function Footer() {
                 marginTop: 4,
               }}
             >
-              info@firststreetcycles.com
+              {BUSINESS.email}
             </p>
           </div>
 
@@ -1378,7 +1255,7 @@ function Footer() {
               letterSpacing: '0.06em',
             }}
           >
-            © 2024 First Street Custom Cycles, Kansas City MO. All rights reserved.
+            © {new Date().getFullYear()} First Street Custom Cycles. All rights reserved.
           </span>
           <div style={{ display: 'flex', gap: 28 }}>
             {['Privacy Policy', 'Terms of Use', 'Sitemap'].map((l) => (
@@ -1412,7 +1289,6 @@ export default function App() {
       <Gallery />
       <Process />
       <About />
-      <Testimonials />
       <RideBanner />
       <Footer />
     </div>
