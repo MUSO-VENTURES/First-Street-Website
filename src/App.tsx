@@ -103,10 +103,10 @@ function Nav() {
       }}
     >
       <div
+        className="px-6 md:px-10"
         style={{
           maxWidth: 1440,
           margin: '0 auto',
-          padding: '0 40px',
           height: 72,
           display: 'flex',
           alignItems: 'center',
@@ -221,10 +221,10 @@ function Nav() {
       {/* Mobile menu */}
       {menuOpen && (
         <div
+          className="px-6 pt-6 pb-8 md:px-10"
           style={{
             backgroundColor: '#fff',
             borderTop: '1px solid #E0E0E0',
-            padding: '24px 40px 32px',
             display: 'flex',
             flexDirection: 'column',
             gap: 20,
@@ -283,50 +283,37 @@ function Nav() {
 function Hero() {
   return (
     <section
+      className="flex flex-col lg:min-h-screen lg:flex-row lg:items-center"
       style={{
         position: 'relative',
-        minHeight: '100vh',
         backgroundColor: '#F4F4F4',
         overflow: 'hidden',
-        display: 'flex',
-        alignItems: 'center',
       }}
     >
-      {/* Right-side full bleed photo */}
+      {/* Photo: below the text on small screens, right-side full bleed on desktop */}
       <div
-        style={{
-          position: 'absolute',
-          right: 0,
-          top: 0,
-          width: '65%',
-          height: '100%',
-          backgroundColor: '#DCDCDC',
-        }}
+        className="relative order-2 h-[300px] w-full md:h-[440px] lg:absolute lg:top-0 lg:right-0 lg:order-none lg:h-full lg:w-[65%]"
+        style={{ backgroundColor: '#DCDCDC' }}
       >
         <img
           src="https://images.unsplash.com/photo-1780853740000-441ba8208ed5?w=1600&h=1100&fit=crop&auto=format"
           alt="Black custom motorcycle with chrome exhaust pipes"
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
         />
-        {/* Fade gradient toward left */}
+        {/* Fade toward the text: upward on small screens, left on desktop */}
         <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background:
-              'linear-gradient(to right, #F4F4F4 0%, rgba(244,244,244,0.85) 20%, rgba(244,244,244,0.3) 50%, rgba(244,244,244,0) 70%)',
-          }}
+          className="absolute inset-x-0 -top-px bottom-0 lg:top-0 bg-[linear-gradient(to_bottom,#F4F4F4_0%,rgba(244,244,244,0)_35%)] lg:bg-[linear-gradient(to_right,#F4F4F4_0%,rgba(244,244,244,0.85)_20%,rgba(244,244,244,0.3)_50%,rgba(244,244,244,0)_70%)]"
         />
       </div>
 
       {/* Left content */}
       <div
+        className="order-1 px-6 pt-28 pb-8 md:px-10 lg:order-none lg:pt-[120px] lg:pb-40"
         style={{
           position: 'relative',
           zIndex: 2,
           maxWidth: 1440,
           margin: '0 auto',
-          padding: '120px 40px 160px',
           width: '100%',
         }}
       >
@@ -418,22 +405,17 @@ function Hero() {
 
       {/* Stats bar */}
       <div
+        className="relative order-3 lg:absolute lg:inset-x-0 lg:bottom-0 lg:order-none"
         style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          right: 0,
           backgroundColor: '#111',
           zIndex: 3,
         }}
       >
         <div
+          className="grid grid-cols-2 px-6 md:grid-cols-4 md:px-10"
           style={{
             maxWidth: 1440,
             margin: '0 auto',
-            padding: '0 40px',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
           }}
         >
           {[
@@ -444,10 +426,9 @@ function Hero() {
           ].map((stat, i) => (
             <div
               key={i}
-              style={{
-                padding: '24px 32px',
-                borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.1)' : 'none',
-              }}
+              className={`border-white/10 px-4 py-5 lg:px-8 lg:py-6 ${
+                ['', 'border-l', 'border-t md:border-t-0 md:border-l', 'border-t border-l md:border-t-0'][i]
+              }`}
             >
               <div
                 style={{
@@ -495,15 +476,12 @@ function Models() {
   const [activeIdx, setActiveIdx] = useState<number | null>(null)
 
   return (
-    <section id="models" style={{ backgroundColor: '#fff', padding: '120px 40px' }}>
+    <section id="models" className="px-6 py-20 md:px-10 lg:py-[120px]" style={{ backgroundColor: '#fff' }}>
       <div style={{ maxWidth: 1440, margin: '0 auto' }}>
         {/* Header */}
         <div
+          className="mb-10 flex flex-col items-start gap-6 md:flex-row md:items-end md:justify-between lg:mb-14"
           style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: 56,
             paddingBottom: 32,
             borderBottom: '1px solid #E8E8E8',
           }}
@@ -556,7 +534,7 @@ function Models() {
         </div>
 
         {/* Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3 lg:gap-[2px]">
           {BIKES.map((bike, i) => (
             <div
               key={bike.id}
@@ -591,7 +569,7 @@ function Models() {
               </div>
 
               {/* Body */}
-              <div style={{ padding: '28px 30px 32px' }}>
+              <div className="px-6 pt-7 pb-8 lg:px-[30px]">
                 <div style={{ width: 28, height: 2, backgroundColor: '#CC0000', marginBottom: 14 }} />
                 <h3
                   style={{
@@ -703,18 +681,10 @@ function Models() {
 
 function Gallery() {
   return (
-    <section style={{ backgroundColor: '#F4F4F4', padding: '120px 40px' }}>
+    <section className="px-6 py-20 md:px-10 lg:py-[120px]" style={{ backgroundColor: '#F4F4F4' }}>
       <div style={{ maxWidth: 1440, margin: '0 auto' }}>
         {/* Header row */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
-            gap: 60,
-            alignItems: 'flex-end',
-            marginBottom: 56,
-          }}
-        >
+        <div className="mb-10 grid grid-cols-1 items-end gap-6 lg:mb-14 lg:grid-cols-2 lg:gap-[60px]">
           <div>
             <span
               style={{
@@ -757,16 +727,9 @@ function Gallery() {
         </div>
 
         {/* Photo grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '2fr 1fr 1fr',
-            gridTemplateRows: '300px 300px',
-            gap: 4,
-          }}
-        >
-          {/* Large left — spans 2 rows */}
-          <div style={{ gridRow: '1 / 3', backgroundColor: '#D8D8D8', overflow: 'hidden' }}>
+        <div className="grid grid-cols-2 grid-rows-[260px_170px_170px] gap-1 md:grid-rows-[420px_260px_260px] lg:grid-cols-[2fr_1fr_1fr] lg:grid-rows-[300px_300px]">
+          {/* Large photo: full width on small screens, left side spanning 2 rows on desktop */}
+          <div className="col-span-2 lg:col-span-1 lg:row-span-2" style={{ backgroundColor: '#D8D8D8', overflow: 'hidden' }}>
             <img
               src="https://images.unsplash.com/photo-1758405170507-16bf7adec7b3?w=900&h=800&fit=crop&auto=format"
               alt="Two custom motorcycles outside a brick wall"
@@ -840,9 +803,9 @@ function Gallery() {
 
 function Process() {
   return (
-    <section style={{ backgroundColor: '#111', padding: '120px 40px' }}>
+    <section className="px-6 py-20 md:px-10 lg:py-[120px]" style={{ backgroundColor: '#111' }}>
       <div style={{ maxWidth: 1440, margin: '0 auto' }}>
-        <div style={{ marginBottom: 72 }}>
+        <div className="mb-12 lg:mb-[72px]">
           <span
             style={{
               fontFamily: "'Barlow', sans-serif",
@@ -872,17 +835,13 @@ function Process() {
           </h2>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)' }}>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
           {BUILD_STEPS.map((step, i) => (
             <div
               key={step.num}
-              style={{
-                padding: '0 40px 48px 0',
-                borderLeft: i > 0 ? '1px solid rgba(255,255,255,0.08)' : 'none',
-                paddingLeft: i > 0 ? 40 : 0,
-                borderTop: '1px solid rgba(255,255,255,0.08)',
-                paddingTop: 36,
-              }}
+              className={`border-t border-white/[0.08] pt-9 pb-10 md:pr-10 lg:pb-12 ${
+                ['', 'md:border-l md:pl-10', 'lg:border-l lg:pl-10', 'md:border-l md:pl-10'][i]
+              }`}
             >
               <span
                 style={{
@@ -932,23 +891,20 @@ function Process() {
 
 function About() {
   return (
-    <section style={{ backgroundColor: '#fff', padding: '120px 40px' }}>
+    <section className="px-6 py-20 md:px-10 lg:py-[120px]" style={{ backgroundColor: '#fff' }}>
       <div
+        className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-[100px]"
         style={{
           maxWidth: 1440,
           margin: '0 auto',
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 100,
-          alignItems: 'center',
         }}
       >
         {/* Image block */}
         <div style={{ position: 'relative' }}>
           <div
+            className="aspect-[4/5] md:aspect-[16/10] lg:aspect-[4/5]"
             style={{
               overflow: 'hidden',
-              aspectRatio: '4/5',
               backgroundColor: '#E0E0E0',
             }}
           >
@@ -1074,9 +1030,9 @@ function Testimonials() {
 
   return (
     <section
+      className="px-6 py-20 md:px-10 lg:py-[100px]"
       style={{
         backgroundColor: '#F4F4F4',
-        padding: '100px 40px',
         borderTop: '1px solid #E8E8E8',
         borderBottom: '1px solid #E8E8E8',
       }}
@@ -1112,9 +1068,9 @@ function Testimonials() {
 
         {/* Quote */}
         <div
+          className="px-6 py-8 md:px-16 md:py-14"
           style={{
             backgroundColor: '#fff',
-            padding: '56px 64px',
             borderLeft: '4px solid #CC0000',
             textAlign: 'left',
             marginBottom: 32,
@@ -1126,9 +1082,9 @@ function Testimonials() {
           }}
         >
           <p
+            className="text-[17px] md:text-[20px]"
             style={{
               fontFamily: "'Barlow', sans-serif",
-              fontSize: 20,
               lineHeight: 1.7,
               color: '#333',
               fontStyle: 'italic',
@@ -1213,12 +1169,12 @@ function RideBanner() {
         }}
       />
       <div
+        className="px-6 md:px-10"
         style={{
           position: 'relative',
           zIndex: 2,
           maxWidth: 1440,
           margin: '0 auto',
-          padding: '0 40px',
           height: '100%',
           display: 'flex',
           alignItems: 'center',
@@ -1228,7 +1184,7 @@ function RideBanner() {
           <h2
             style={{
               fontFamily: "'Barlow Condensed', sans-serif",
-              fontSize: 'clamp(52px, 7vw, 100px)',
+              fontSize: 'clamp(min(52px, 13vw), 7vw, 100px)',
               fontWeight: 900,
               lineHeight: 0.9,
               letterSpacing: '-0.01em',
@@ -1241,6 +1197,7 @@ function RideBanner() {
           </h2>
           <a
             href="#"
+            className="mb-5 sm:mb-0"
             style={{
               fontFamily: "'Barlow Condensed', sans-serif",
               fontSize: 14,
@@ -1281,19 +1238,17 @@ function RideBanner() {
 
 function Footer() {
   return (
-    <footer style={{ backgroundColor: '#0A0A0A', padding: '88px 40px 40px' }}>
+    <footer className="px-6 pt-16 pb-10 md:px-10 lg:pt-[88px]" style={{ backgroundColor: '#0A0A0A' }}>
       <div style={{ maxWidth: 1440, margin: '0 auto' }}>
         <div
+          className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-16"
           style={{
-            display: 'grid',
-            gridTemplateColumns: '2fr 1fr 1fr 1fr',
-            gap: 64,
             paddingBottom: 64,
             borderBottom: '1px solid rgba(255,255,255,0.07)',
           }}
         >
           {/* Brand column */}
-          <div>
+          <div className="col-span-2 md:col-span-3 lg:col-span-1">
             <div
               style={{
                 fontFamily: "'Barlow Condensed', sans-serif",
